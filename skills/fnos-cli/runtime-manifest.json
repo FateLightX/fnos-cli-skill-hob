@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "product": "fnos",
+  "command": "fnos-cli",
+  "version": "0.9.0",
+  "githubRepository": "fnnas-labs/fnos-cli-skill",
+  "source": {
+    "commit": "dbbc73197013057c44f1a7e332f0b25f1e057c6a",
+    "sha256": "de8e43ab9f8e09972b706568a91bcc0ff765c634e0dd40897714da60a8387a53"
+  },
+  "assets": {
+    "darwin-arm64": {
+      "name": "fnos-cli-0.9.0-darwin-arm64.gz",
+      "size": 3188979,
+      "sha256": "460dbf7f25f40e81a2fd44f370245b60ddaaf0f4adda5a03fcbe1d4ab277721c",
+      "binarySize": 8131056,
+      "binarySha256": "238737a9a7001d4b7abcb4f8ea527db99b7a9d7bc31e7002d9e952c22e97d78e"
+    },
+    "darwin-x64": {
+      "name": "fnos-cli-0.9.0-darwin-x64.gz",
+      "size": 3272374,
+      "sha256": "2161a62d1d20590947fe61d269aa96ce8bc2ed2fee5ef80c2a0b9b68fd9af7d1",
+      "binarySize": 8845712,
+      "binarySha256": "6857258410d8a4bbac7073e5cab87ade9d7bcb8a571afa87ad2a64ea3cae5cd4"
+    },
+    "linux-arm64": {
+      "name": "fnos-cli-0.9.0-linux-arm64.gz",
+      "size": 2994318,
+      "sha256": "cf140e20a5aa05d5ceb294873fd5ddf05e32e332c41c01fd09b36d10428c4f3e",
+      "binarySize": 6578464,
+      "binarySha256": "5a5967cd71d7484576cb2c148a963ce2f03960926f2c69084a25152b0b2b461f"
+    },
+    "linux-x64": {
+      "name": "fnos-cli-0.9.0-linux-x64.gz",
+      "size": 3145531,
+      "sha256": "944c005a8250efd134077a8b98633c23cebbd1308376678e1e4dfabc15ecf25e",
+      "binarySize": 7689136,
+      "binarySha256": "54dd113f94eac6f56f218c9ec17cf0c572dfec1eb7bb66d62a8651b23446802b"
+    },
+    "windows-arm64": {
+      "name": "fnos-cli-0.9.0-windows-arm64.gz",
+      "size": 2751358,
+      "sha256": "5f9af812e616a531f244c07643ac4d76c02109ec82174a3c75a23355ba7cc2bf",
+      "binarySize": 5717504,
+      "binarySha256": "4113b1ea64b65a37ffb9571be0382269b9be9930cc4261bda74fd68a3add0ff9"
+    },
+    "windows-x64": {
+      "name": "fnos-cli-0.9.0-windows-x64.gz",
+      "size": 2876186,
+      "sha256": "71cbeb6453285161ed2afe8dce6aa97f5edb62697e35d3700d65e30e2fb06dcf",
+      "binarySize": 6798848,
+      "binarySha256": "6de7c269f6b322ebd8d7abd41df5a24c8a1bc1d033b4ae35db7998a6875e7f7e"
+    }
+  }
+}

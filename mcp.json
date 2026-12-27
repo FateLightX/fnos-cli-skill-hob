@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "fnos": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/server.mjs"
+      ],
+      "startTimeout": 120,
+      "timeout": 180,
+      "env": {
+        "HOB_FNOS_DATA": "${hob.plugin_data}",
+        "HOB_FNOS_HOST": "${user_config.HOST}",
+        "HOB_FNOS_PORT": "${user_config.PORT}",
+        "HOB_FNOS_SCHEME": "${user_config.SCHEME}",
+        "HOB_FNOS_PROFILE": "${user_config.PROFILE}",
+        "HOB_FNOS_AGENT_NAME": "${user_config.AGENT_NAME}",
+        "HOB_FNOS_ALLOW_INSECURE_HTTP": "${user_config.ALLOW_INSECURE_HTTP}",
+        "HOB_FNOS_TLS_INSECURE": "${user_config.TLS_INSECURE}",
+        "HOB_FNOS_READ_ONLY": "${user_config.READ_ONLY}"
+      }
+    }
+  }
+}

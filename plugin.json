@@ -1,0 +1,157 @@
+{
+  "name": "fnos",
+  "displayName": "飞牛 fnOS",
+  "version": "1.0.0",
+  "description": "通过 fnOS CLI 管理飞牛 NAS 的文件、照片、应用、Docker、下载、日志、监控、网络、存储、用户和百度网盘。默认只读，写入操作需要确认。",
+  "homepage": "https://github.com/fnnas-labs/fnos-cli-skill",
+  "userConfig": {
+    "HOST": {
+      "type": "string",
+      "title": "NAS 地址",
+      "description": "飞牛 NAS 的主机名或 IP，例如 192.168.1.10 或 nas.example.com。不要带 http:// 或端口。",
+      "required": true
+    },
+    "PORT": {
+      "type": "number",
+      "title": "端口（可选）",
+      "description": "留空则自动选择：本机 5666；远端 IP 默认 5667；远端域名默认 443。",
+      "min": 1,
+      "max": 65535
+    },
+    "SCHEME": {
+      "type": "string",
+      "title": "连接协议",
+      "description": "auto 会根据地址自动选择 HTTP 或 HTTPS。只有明确知道 NAS 使用哪种协议时才改。",
+      "options": [
+        "auto",
+        "http",
+        "https"
+      ],
+      "default": "auto"
+    },
+    "PROFILE": {
+      "type": "string",
+      "title": "配置档案",
+      "description": "用于保存登录状态的档案名，可留默认值。多个 NAS 可用不同档案区分。",
+      "default": "default"
+    },
+    "AGENT_NAME": {
+      "type": "string",
+      "title": "授权设备名",
+      "description": "显示在 fnOS 授权管理里的后缀，1-32 位 ASCII 字母、数字或连字符。",
+      "default": "hob"
+    },
+    "ALLOW_INSECURE_HTTP": {
+      "type": "boolean",
+      "title": "允许远端明文 HTTP",
+      "description": "仅在明确知道 NAS 使用明文 HTTP 且网络可信时开启；会以明文传输令牌和请求。",
+      "default": false
+    },
+    "TLS_INSECURE": {
+      "type": "boolean",
+      "title": "忽略 HTTPS 证书错误",
+      "description": "仅用于自签证书或测试环境。开启后不校验证书，容易受到中间人攻击。",
+      "default": false
+    },
+    "READ_ONLY": {
+      "type": "boolean",
+      "title": "只读模式",
+      "description": "默认开启：只暴露查询工具。关闭后会出现 fnos_run，可执行写入/重启/存储等操作，但每次执行前都会弹确认卡片。",
+      "default": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.png",
+      "publisher": "Hob 社区",
+      "unofficial": true,
+      "sourceUrl": "https://github.com/fnnas-labs/fnos-cli-skill",
+      "categories": [
+        "home",
+        "productivity"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "连接飞牛 NAS，查询文件、照片、Docker、存储与系统状态",
+        "en": "Connect to a fnOS NAS for files, photos, Docker, storage and system status"
+      },
+      "description": {
+        "zh": "助手可以连接你的飞牛 fnOS NAS，查看系统信息、CPU/内存/磁盘/网络状态、存储池与 SMART、Docker、应用、下载任务、文件、照片、日志、用户和百度网盘。\n首次使用需要 OAuth 设备授权：插件返回授权链接，用户自行在浏览器登录并授权，再通过安全输入卡片把一次性 code 交给本机 fnOS CLI。\n默认只读；关闭只读模式后，写入、重启、删除、安装等操作会显示确认卡片，由你确认后执行。\n官方云服务或沙箱默认不能访问家庭内网地址；请让 Hob 与 NAS 在同一局域网，或配置安全隧道/放行 NAS 网段。",
+        "en": "The assistant can connect to your fnOS NAS and inspect system information, CPU/memory/disk/network metrics, storage pools and SMART, Docker, apps, downloads, files, photos, logs, users and Baidu Netdisk.\nThe first use requires OAuth device authorization: the plugin returns a link, you sign in and approve in your browser, then enter the one-time code in a secure input card for the local fnOS CLI.\nRead-only is enabled by default. After disabling it, writes, reboots, deletes and installs show a confirmation card before running.\nHob Cloud and sandboxed deployments cannot reach private LAN addresses by default; run Hob on the same LAN or use a secure tunnel/allowlist for the NAS subnet."
+      },
+      "risk": {
+        "zh": "本插件封装开源项目 fnnas-labs/fnos-cli-skill 的 CLI 和 Skill。首次运行会从 GitHub 或 npmmirror 下载固定版本的 fnOS CLI 到插件数据目录，并校验 SHA-256；需要本机有 curl、gzip、sh 等基础工具。OAuth 令牌和登录状态保存在插件数据目录的受控文件中，请求会发往你填写的 NAS 地址。关闭只读模式后，助手可以修改文件、Docker、应用、网络、存储甚至重启/关闭 NAS，部分操作不可恢复；请只在确认卡片中核对目标后再批准。",
+        "en": "This plugin wraps the open-source fnnas-labs/fnos-cli-skill CLI and Skill. On first run it downloads a fixed fnOS CLI version from GitHub or npmmirror into the plugin data directory and verifies SHA-256; it requires basic tools such as curl, gzip and sh. OAuth tokens and login state are stored in controlled files under the plugin data directory, and requests go to the NAS address you configure. With read-only disabled, the assistant can modify files, Docker, apps, network and storage, or reboot/shut down the NAS; some operations are irreversible, so review the target in each confirmation card before approving."
+      },
+      "fields": {
+        "HOST": {
+          "title": {
+            "en": "NAS address"
+          },
+          "description": {
+            "en": "Hostname or IP of your fnOS NAS, for example 192.168.1.10 or nas.example.com. Do not include http:// or a port."
+          }
+        },
+        "PORT": {
+          "title": {
+            "en": "Port (optional)"
+          },
+          "description": {
+            "en": "Leave blank to choose automatically: 5666 for localhost, 5667 for a remote IP, 443 for a remote domain."
+          }
+        },
+        "SCHEME": {
+          "title": {
+            "en": "Scheme"
+          },
+          "description": {
+            "en": "auto selects HTTP or HTTPS based on the address. Change only if you know which protocol the NAS uses."
+          }
+        },
+        "PROFILE": {
+          "title": {
+            "en": "Profile"
+          },
+          "description": {
+            "en": "Profile name used to store login state. Use different profiles for multiple NAS devices."
+          }
+        },
+        "AGENT_NAME": {
+          "title": {
+            "en": "Authorization device suffix"
+          },
+          "description": {
+            "en": "Suffix shown in fnOS authorization management. 1-32 ASCII letters, digits or hyphens."
+          }
+        },
+        "ALLOW_INSECURE_HTTP": {
+          "title": {
+            "en": "Allow remote plaintext HTTP"
+          },
+          "description": {
+            "en": "Enable only when the NAS explicitly uses plaintext HTTP on a trusted network; tokens and requests are sent in clear text."
+          }
+        },
+        "TLS_INSECURE": {
+          "title": {
+            "en": "Ignore HTTPS certificate errors"
+          },
+          "description": {
+            "en": "For self-signed certificates or test environments only. Disabling verification makes man-in-the-middle attacks easier."
+          }
+        },
+        "READ_ONLY": {
+          "title": {
+            "en": "Read-only mode"
+          },
+          "description": {
+            "en": "Enabled by default: only query tools are exposed. When disabled, fnos_run appears for writes, reboots and storage operations, with a confirmation card before every execution."
+          }
+        }
+      }
+    }
+  }
+}
